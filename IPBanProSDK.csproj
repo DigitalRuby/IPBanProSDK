@@ -46,8 +46,11 @@
 		<PackageReference Include="BouncyCastle.Cryptography" Version="2.7.0" />
 		<PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
 		<PackageReference Include="K4os.Compression.LZ4.Streams" Version="1.3.8" />
-		<PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.13" />
-		<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.14" />
+		<PackageReference Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.14" />
+		<!-- Pin: Mvc.Core 2.3.14 still resolves Microsoft.AspNetCore.WebUtilities 2.3.13, which is vulnerable
+		     (GHSA-6527-9fp8-r4x6, affects 2.3.0 - 2.3.13). Remove once Mvc.Core depends on a fixed version. -->
+		<PackageReference Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.14" />
+		<PackageReference Include="Microsoft.Extensions.Caching.Abstractions" Version="10.0.15" />
 		<PackageReference Include="protobuf-net" Version="3.4.40" />
 		<PackageReference Include="SharpCompress" Version="0.50.8" />
 	</ItemGroup>
