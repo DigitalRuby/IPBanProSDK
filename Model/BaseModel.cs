@@ -23,6 +23,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using System.Text.Json.Serialization;
 
+using DigitalRuby.IPBanCore;
+
 using Microsoft.AspNetCore.Mvc.ModelBinding;
 
 namespace DigitalRuby.IPBanProSDK
@@ -65,12 +67,8 @@ namespace DigitalRuby.IPBanProSDK
         /// <returns>Found property value or null if not found/empty</returns>
         public static string GetProp(string props, string name)
         {
-            if (string.IsNullOrWhiteSpace(props))
-            {
-                return null;
-            }
-            JsonNode node = JsonNode.Parse(props);
-            return NodeToString(node?[name]);
+            // invalid json, non-object json and missing / null values all return null
+            return JsonSerializationHelper.TryParseNode(props).GetString(name);
         }
 
         /// <summary>
@@ -81,12 +79,7 @@ namespace DigitalRuby.IPBanProSDK
         /// <returns>Found property value or default if not found/empty</returns>
         public static T GetProp<T>(string props, string name)
         {
-            if (string.IsNullOrWhiteSpace(props))
-            {
-                return default;
-            }
-            JsonNode node = JsonNode.Parse(props);
-            var stringValue = NodeToString(node?[name]);
+            var stringValue = GetProp(props, name);
             if (string.IsNullOrWhiteSpace(stringValue))
             {
                 return default;
@@ -118,7 +111,8 @@ namespace DigitalRuby.IPBanProSDK
                 }
                 props = "{}";
             }
-            JsonObject obj = JsonNode.Parse(props) as JsonObject ?? new JsonObject();
+            // invalid or non-object json is replaced rather than throwing
+            JsonObject obj = JsonSerializationHelper.ParseObjectOrNew(props);
             if (string.IsNullOrWhiteSpace(value))
             {
                 obj.Remove(name);
@@ -143,19 +137,6 @@ namespace DigitalRuby.IPBanProSDK
             string stringValue = value is null ? null : Convert.ToString(value, System.Globalization.CultureInfo.InvariantCulture);
             SetProp(props, name, stringValue);
             return value;
-        }
-
-        private static string NodeToString(JsonNode node)
-        {
-            if (node is null)
-            {
-                return null;
-            }
-            if (node is JsonValue val && val.TryGetValue<string>(out string s))
-            {
-                return s;
-            }
-            return node.ToJsonString();
         }
     }
 }

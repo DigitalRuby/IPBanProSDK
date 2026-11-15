@@ -117,6 +117,23 @@ public class SettingsTests
         Assert.That(s.LogsLevel, Is.EqualTo(DigitalRuby.IPBanCore.LogLevel.Info));
     }
 
+    [TestCase("{\"LogsLevel\":\"NotALevel\"}")]
+    [TestCase("{\"LogsLevel\":true}")]
+    [TestCase("{not json")]
+    [TestCase("[]")]
+    public void LogsLevel_InvalidStoredValue_DefaultsToError(string propertiesJson)
+    {
+        var s = new Settings { PropertiesJson = propertiesJson };
+        Assert.That(s.LogsLevel, Is.EqualTo(DigitalRuby.IPBanCore.LogLevel.Error));
+    }
+
+    [Test]
+    public void LogsLevel_StoredValueIgnoresCase()
+    {
+        var s = new Settings { PropertiesJson = "{\"LogsLevel\":\"info\"}" };
+        Assert.That(s.LogsLevel, Is.EqualTo(DigitalRuby.IPBanCore.LogLevel.Info));
+    }
+
     [Test]
     public void LogsTimestamp_DefaultsToNowAndRoundTrips()
     {

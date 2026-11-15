@@ -66,4 +66,35 @@ public class PropHelperTests
         var s = PropHelper.SetProp(null, "n", "not-a-number");
         Assert.That(PropHelper.GetProp<int>(s, "n"), Is.EqualTo(0));
     }
+
+    [TestCase("not json")]
+    [TestCase("{\"a\":")]
+    [TestCase("[1,2,3]")]
+    [TestCase("\"just a string\"")]
+    [TestCase("42")]
+    public void GetProp_InvalidOrNonObjectProps_ReturnsDefault(string props)
+    {
+        Assert.That(PropHelper.GetProp(props, "a"), Is.Null);
+        Assert.That(PropHelper.GetProp<int>(props, "a"), Is.EqualTo(0));
+    }
+
+    [Test]
+    public void GetProp_NonStringValues_ReadAsText()
+    {
+        const string props = "{\"n\":5,\"b\":true,\"z\":null,\"o\":{\"x\":1}}";
+        Assert.That(PropHelper.GetProp(props, "n"), Is.EqualTo("5"));
+        Assert.That(PropHelper.GetProp<int>(props, "n"), Is.EqualTo(5));
+        Assert.That(PropHelper.GetProp(props, "b"), Is.EqualTo("true"));
+        Assert.That(PropHelper.GetProp<bool>(props, "b"), Is.True);
+        Assert.That(PropHelper.GetProp(props, "z"), Is.Null);
+        Assert.That(PropHelper.GetProp(props, "o"), Does.Contain("\"x\""));
+    }
+
+    [TestCase("not json")]
+    [TestCase("[1,2,3]")]
+    public void SetProp_InvalidOrNonObjectProps_ReplacedWithObject(string props)
+    {
+        var s = PropHelper.SetProp(props, "k", "v");
+        Assert.That(PropHelper.GetProp(s, "k"), Is.EqualTo("v"));
+    }
 }

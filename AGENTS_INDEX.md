@@ -22,3 +22,7 @@ Quick map of the IPBanProSDK repository for AI agents.
 | `IPBanProSDKExtensionMethods.cs` | Extension methods |
 | `Interfaces/`, `Model/`, `Threading/`, `Utility/`, `WebSocket/` | Contracts, DTOs, threading helpers, utilities, websocket client |
 | `IPBanProSDKTests/` | NUnit tests |
+
+## JSON
+
+- `Model/BaseModel.cs` `PropHelper` reads and writes the `Props` / `PropertiesJson` strings with the IPBanCore json helpers (`JsonSerializationHelper.TryParseNode`, `ParseObjectOrNew`). Invalid or non-object props read as empty and are replaced on the next set, instead of throwing. Use the same helpers for any other ad hoc json (see `..\IPBan\AGENTS_INDEX.md`).

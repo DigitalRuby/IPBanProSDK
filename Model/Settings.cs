@@ -615,7 +615,10 @@ namespace DigitalRuby.IPBanProSDK
                     return lastLogLevel;
                 }
                 lastLogLevelString = value;
-                lastLogLevel = Enum.Parse<DigitalRuby.IPBanCore.LogLevel>(value);
+                // an unknown or corrupt stored value falls back to the default rather than throwing on every read
+                lastLogLevel = Enum.TryParse(value, true, out DigitalRuby.IPBanCore.LogLevel parsed)
+                    ? parsed
+                    : DigitalRuby.IPBanCore.LogLevel.Error;
                 return lastLogLevel;
             }
             set
