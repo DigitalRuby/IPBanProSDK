@@ -29,7 +29,7 @@ namespace DigitalRuby.IPBanProSDK {
         private static global::System.Globalization.CultureInfo resourceCulture;
         
         [global::System.Diagnostics.CodeAnalysis.SuppressMessageAttribute("Microsoft.Performance", "CA1811:AvoidUncalledPrivateCode")]
-        internal IPBanProResources() {
+        public IPBanProResources() {
         }
         
         /// <summary>
@@ -39,7 +39,7 @@ namespace DigitalRuby.IPBanProSDK {
         public static global::System.Resources.ResourceManager ResourceManager {
             get {
                 if (object.ReferenceEquals(resourceMan, null)) {
-                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("DigitalRuby.IPBanProSDK.Properties.IPBanProResources", typeof(IPBanProResources).Assembly);
+                    global::System.Resources.ResourceManager temp = new global::System.Resources.ResourceManager("DigitalRuby.IPBanProSDK.IPBanProResources", typeof(IPBanProResources).Assembly);
                     resourceMan = temp;
                 }
                 return resourceMan;
