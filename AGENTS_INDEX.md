@@ -4,13 +4,13 @@ Quick map of the IPBanProSDK repository for AI agents.
 
 ## Build basics
 
-- Solution: `IPBanProSDK.sln`. Target framework `net10.0`. References `..\IPBan\IPBanCore`.
+- Solution: `IPBanProSDK.sln`. Target framework `net11.0`. References `..\IPBan\IPBanCore`.
 - Consumed by `..\IPBanPro` (IPBanProShared references it, and IPBanPro.sln includes it and its tests).
 
 ## Package policy
 
-- Microsoft packages stay on the **10.0.x** line. Don't move to 11.x yet.
-- `Microsoft.AspNetCore.Mvc.Core` is the legacy 2.3.x package. Its chain resolves a vulnerable `Microsoft.AspNetCore.WebUtilities` 2.3.13 (GHSA-6527-9fp8-r4x6), so `IPBanProSDK.csproj` pins WebUtilities 2.3.14. Remove the pin once Mvc.Core depends on a fixed version.
+- Microsoft packages stay on the **11.0.x** line, matching the `net11.0` target.
+- `Microsoft.AspNetCore.Mvc.Core` is the legacy 2.3.x package. Its chain resolves a vulnerable `Microsoft.AspNetCore.WebUtilities` 2.3.13 (GHSA-6527-9fp8-r4x6), so `IPBanProSDK.csproj` pins WebUtilities 2.3.15. Remove the pin once Mvc.Core depends on a fixed version.
 - Tests: NUnit 5, NUnit3TestAdapter 6, Microsoft.NET.Test.Sdk / Microsoft.TestPlatform.TestHost 18.x, coverlet.collector.
 
 ## Layout

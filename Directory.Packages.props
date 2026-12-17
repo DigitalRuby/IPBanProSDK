@@ -1,0 +1,25 @@
+<Project>
+  <!-- Central Package Management: package versions live here; project files reference packages without a Version. -->
+  <PropertyGroup>
+    <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
+    <!-- Versions below also apply to transitive dependencies, so a vulnerable transitive package can be pinned here. -->
+    <CentralPackageTransitivePinningEnabled>true</CentralPackageTransitivePinningEnabled>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageVersion Include="BouncyCastle.Cryptography" Version="2.7.0" />
+    <PackageVersion Include="coverlet.collector" Version="10.1.1" />
+    <PackageVersion Include="K4os.Compression.LZ4" Version="1.3.10" />
+    <PackageVersion Include="K4os.Compression.LZ4.Streams" Version="1.3.10" />
+    <PackageVersion Include="Microsoft.AspNetCore.Mvc.Core" Version="2.3.15" />
+    <PackageVersion Include="Microsoft.AspNetCore.WebUtilities" Version="2.3.15" />
+    <PackageVersion Include="Microsoft.Extensions.Caching.Memory" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.Extensions.Configuration.Json" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.13.0" />
+    <PackageVersion Include="Microsoft.TestPlatform.TestHost" Version="18.13.0" />
+    <PackageVersion Include="NUnit" Version="5.0.0" />
+    <PackageVersion Include="NUnit3TestAdapter" Version="6.4.0" />
+    <PackageVersion Include="protobuf-net" Version="3.4.52" />
+    <PackageVersion Include="SharpCompress" Version="0.50.12" />
+  </ItemGroup>
+</Project>
